@@ -1,17 +1,24 @@
 name: Build Workflow
-on: workflow_dispatch
+on:
+- push
 jobs:
   first-job:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     steps:
-     - name: Fetch Source coce
-       uses: actions/checkout@v4
-     - name: Build artifacts
-       run: | 
-          mvn install
-          mv target/vprofile-v2.war .
-          rm -rf target
-          mkdir target
-          mv vprofile-v2.war target/
-          ls -l target/
-          
+    - name: Fetch Source coce
+      uses: actions/checkout@v4
+    - name: Build artifacts
+      run: |
+        mvn install
+        mv target/vprofile-v2.war .
+        rm -rf target
+        mkdir target
+        mv vprofile-v2.war target/
+        ls -l target/
+
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        - macos-latest
+        - windows-latest
